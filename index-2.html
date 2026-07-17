@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Sebuah surat cinta interaktif bertema malam Disneyland, dari Main Street sampai kembang api penutup.">
+<title>Untuk Malam yang Kita Impikan</title>
+
+<!-- Google Fonts: display serif (Cormorant + Cinzel) and a soft sans (Quicksand) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Cinzel:wght@400;600;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- All visual styling lives in style.css -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Reusable grand castle artwork (original design, referenced via <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="stoneGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f1330"/>
+      <stop offset="26%" stop-color="#37417d"/>
+      <stop offset="50%" stop-color="#525dab"/>
+      <stop offset="76%" stop-color="#2b3468"/>
+      <stop offset="100%" stop-color="#0d1129"/>
+    </linearGradient>
+    <linearGradient id="spireGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#181c42"/>
+      <stop offset="28%" stop-color="#565fa8"/>
+      <stop offset="52%" stop-color="#7f89d6"/>
+      <stop offset="78%" stop-color="#333c78"/>
+      <stop offset="100%" stop-color="#141838"/>
+    </linearGradient>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a335f"/>
+      <stop offset="100%" stop-color="#13172f"/>
+    </linearGradient>
+    <linearGradient id="roofShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="windowGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff3d6" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ffcf7a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="windowGlowBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#dff3ff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#8fd8ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gateGlow" cx="50%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#ffe4ad" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ff9a56" stop-opacity="0.15"/>
+    </radialGradient>
+    <radialGradient id="haloGlow" cx="50%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#bcdcff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#bcdcff" stop-opacity="0"/>
+    </radialGradient>
+
+    <symbol id="grand-castle" viewBox="0 0 420 460">
+      <ellipse cx="210" cy="330" rx="220" ry="170" fill="url(#haloGlow)"/>
+
+      <!-- ===== Corner turrets ===== -->
+      <g id="turret-l">
+        <rect x="5" y="260" width="30" height="150" fill="url(#stoneGrad)" stroke="#8fb0e8" stroke-width="0.7"/>
+        <rect x="5" y="260" width="30" height="150" fill="url(#roofShade)"/>
+        <polygon points="20,190 37,260 3,260" fill="url(#spireGrad)" stroke="#a9cdff" stroke-width="0.7"/>
+        <line x1="20" y1="190" x2="20" y2="172" stroke="#dceeff" stroke-width="1"/>
+        <circle cx="20" cy="170" r="1.8" fill="#ffe9c2"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.6s" repeatCount="indefinite"/></circle>
+      </g>
+      <g id="turret-r">
+        <rect x="385" y="260" width="30" height="150" fill="url(#stoneGrad)" stroke="#8fb0e8" stroke-width="0.7"/>
+        <rect x="385" y="260" width="30" height="150" fill="url(#roofShade)"/>
+        <polygon points="400,190 417,260 383,260" fill="url(#spireGrad)" stroke="#a9cdff" stroke-width="0.7"/>
+        <line x1="400" y1="190" x2="400" y2="172" stroke="#dceeff" stroke-width="1"/>
+        <circle cx="400" cy="170" r="1.8" fill="#ffe9c2"><animate attributeName="opacity" values="1;0.5;1" dur="2.9s" repeatCount="indefinite"/></circle>
+      </g>
+
+      <!-- ===== Secondary towers ===== -->
+      <g id="tower-sec-l">
+        <rect x="38" y="225" width="44" height="185" fill="url(#stoneGrad)" stroke="#8fb0e8" stroke-width="0.8"/>
+        <rect x="38" y="225" width="44" height="185" fill="url(#roofShade)"/>
+        <polygon points="60,140 84,225 36,225" fill="url(#spireGrad)" stroke="#a9cdff" stroke-width="0.8"/>
+        <line x1="60" y1="140" x2="60" y2="118" stroke="#dceeff" stroke-width="1.1"/>
+        <circle cx="60" cy="116" r="2.4" fill="#ffe9c2"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.4s" repeatCount="indefinite"/></circle>
+      </g>
+      <g id="tower-sec-r">
+        <rect x="338" y="225" width="44" height="185" fill="url(#stoneGrad)" stroke="#8fb0e8" stroke-width="0.8"/>
+        <rect x="338" y="225" width="44" height="185" fill="url(#roofShade)"/>
+        <polygon points="360,140 384,225 336,225" fill="url(#spireGrad)" stroke="#a9cdff" stroke-width="0.8"/>
+        <line x1="360" y1="140" x2="360" y2="118" stroke="#dceeff" stroke-width="1.1"/>
+        <circle cx="360" cy="116" r="2.4" fill="#ffe9c2"><animate attributeName="opacity" values="1;0.5;1" dur="2.7s" repeatCount="indefinite"/></circle>
+      </g>
+
+      <!-- ===== Curtain wall ===== -->
+      <rect x="35" y="388" width="350" height="24" fill="url(#wallGrad)" stroke="#5d76b8" stroke-width="0.6"/>
+      <g fill="url(#wallGrad)" stroke="#5d76b8" stroke-width="0.6">
+        <rect x="38" y="378" width="14" height="12"/><rect x="60" y="378" width="14" height="12"/>
+        <rect x="82" y="378" width="14" height="12"/><rect x="104" y="378" width="14" height="12"/>
+        <rect x="308" y="378" width="14" height="12"/><rect x="330" y="378" width="14" height="12"/>
+        <rect x="352" y="378" width="14" height="12"/><rect x="374" y="378" width="14" height="12"/>
+      </g>
+
+      <!-- ===== Flanking towers ===== -->
+      <g id="tower-flank-l">
+        <rect x="97" y="175" width="56" height="235" fill="url(#stoneGrad)" stroke="#a9cdff" stroke-width="0.9"/>
+        <rect x="97" y="175" width="56" height="235" fill="url(#roofShade)"/>
+        <polygon points="125,78 156,175 94,175" fill="url(#spireGrad)" stroke="#c3ddff" stroke-width="0.9"/>
+        <line x1="125" y1="78" x2="125" y2="52" stroke="#e4f0ff" stroke-width="1.3"/>
+        <g transform="translate(125,52)">
+          <polygon points="0,0 20,5 0,10" fill="#ff9ac4">
+            <animateTransform attributeName="transform" type="rotate" values="-6 0 0;6 0 0;-6 0 0" dur="3.4s" repeatCount="indefinite"/>
+          </polygon>
+        </g>
+        <circle cx="125" cy="80" r="2.8" fill="#ffe9c2"/>
+      </g>
+      <g id="tower-flank-r">
+        <rect x="267" y="175" width="56" height="235" fill="url(#stoneGrad)" stroke="#a9cdff" stroke-width="0.9"/>
+        <rect x="267" y="175" width="56" height="235" fill="url(#roofShade)"/>
+        <polygon points="295,78 326,175 264,175" fill="url(#spireGrad)" stroke="#c3ddff" stroke-width="0.9"/>
+        <line x1="295" y1="78" x2="295" y2="52" stroke="#e4f0ff" stroke-width="1.3"/>
+        <g transform="translate(295,52)">
+          <polygon points="0,0 -20,5 0,10" fill="#8fd8ff">
+            <animateTransform attributeName="transform" type="rotate" values="6 0 0;-6 0 0;6 0 0" dur="3.1s" repeatCount="indefinite"/>
+          </polygon>
+        </g>
+        <circle cx="295" cy="80" r="2.8" fill="#ffe9c2"/>
+      </g>
+
+      <!-- ===== Central keep ===== -->
+      <g id="tower-main">
+        <rect x="172" y="120" width="76" height="290" fill="url(#stoneGrad)" stroke="#c3ddff" stroke-width="1.1"/>
+        <rect x="172" y="120" width="76" height="290" fill="url(#roofShade)"/>
+        <polygon points="210,15 250,120 170,120" fill="url(#spireGrad)" stroke="#dcecff" stroke-width="1.1"/>
+        <!-- roof texture -->
+        <line x1="210" y1="15" x2="196" y2="90" stroke="#0c1230" stroke-opacity="0.25" stroke-width="1"/>
+        <line x1="210" y1="15" x2="224" y2="90" stroke="#0c1230" stroke-opacity="0.25" stroke-width="1"/>
+        <!-- banding -->
+        <rect x="172" y="165" width="76" height="2.4" fill="#0c1230" opacity="0.3"/>
+        <rect x="172" y="210" width="76" height="2.4" fill="#0c1230" opacity="0.3"/>
+        <rect x="172" y="255" width="76" height="2.4" fill="#0c1230" opacity="0.3"/>
+        <rect x="172" y="300" width="76" height="2.4" fill="#0c1230" opacity="0.3"/>
+        <rect x="172" y="345" width="76" height="2.4" fill="#0c1230" opacity="0.3"/>
+        <!-- rose window -->
+        <circle cx="210" cy="140" r="9" fill="none" stroke="#dcecff" stroke-width="1.1"/>
+        <circle cx="210" cy="140" r="4.2" fill="url(#windowGlow)"/>
+        <!-- flag -->
+        <line x1="210" y1="15" x2="210" y2="-14" stroke="#eef5ff" stroke-width="1.4"/>
+        <g transform="translate(210,-14)">
+          <polygon points="0,0 26,6 0,12" fill="#ffd89b">
+            <animateTransform attributeName="transform" type="rotate" values="-7 0 0;7 0 0;-7 0 0" dur="3.8s" repeatCount="indefinite"/>
+          </polygon>
+        </g>
+        <circle cx="210" cy="18" r="3.6" fill="#ffe9c2">
+          <animate attributeName="opacity" values="1;0.4;1" dur="3s" repeatCount="indefinite"/>
+        </circle>
+      </g>
+
+      <!-- ===== Gate ===== -->
+      <path d="M182,410 L182,388 Q182,366 210,366 Q238,366 238,388 L238,410 Z" fill="url(#gateGlow)" stroke="#ffdca8" stroke-width="1.1"/>
+      <line x1="210" y1="366" x2="210" y2="410" stroke="#7a4a26" stroke-opacity="0.4" stroke-width="1"/>
+      <line x1="196" y1="374" x2="196" y2="410" stroke="#7a4a26" stroke-opacity="0.3" stroke-width="0.8"/>
+      <line x1="224" y1="374" x2="224" y2="410" stroke="#7a4a26" stroke-opacity="0.3" stroke-width="0.8"/>
+
+      <!-- windows injected at runtime via JS for tower-main, tower-flank-l/r, tower-sec-l/r -->
+    </symbol>
+
+    <!-- ===================== ICE PALACE ===================== -->
+    <linearGradient id="iceStone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#16324d"/>
+      <stop offset="26%" stop-color="#5093c4"/>
+      <stop offset="50%" stop-color="#d3f1ff"/>
+      <stop offset="76%" stop-color="#3a6690"/>
+      <stop offset="100%" stop-color="#0f2338"/>
+    </linearGradient>
+    <linearGradient id="iceSpire" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1c3a5e"/>
+      <stop offset="28%" stop-color="#7cc0e8"/>
+      <stop offset="52%" stop-color="#f2fbff"/>
+      <stop offset="78%" stop-color="#3f739e"/>
+      <stop offset="100%" stop-color="#17324f"/>
+    </linearGradient>
+    <radialGradient id="iceWindowGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#eaf8ff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#8fd8ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <symbol id="grand-ice-palace" viewBox="0 0 420 380">
+      <ellipse cx="210" cy="280" rx="210" ry="130" fill="url(#haloGlow)"/>
+
+      <!-- outer ice spikes -->
+      <g id="ice-outer-l">
+        <rect x="24" y="230" width="32" height="110" fill="url(#iceStone)" stroke="#eaf8ff" stroke-width="0.7"/>
+        <polygon points="40,165 58,230 22,230" fill="url(#iceSpire)" stroke="#f2fbff" stroke-width="0.7"/>
+        <polygon points="40,165 46,195 34,195" fill="#ffffff" opacity="0.35"/>
+      </g>
+      <g id="ice-outer-r">
+        <rect x="364" y="230" width="32" height="110" fill="url(#iceStone)" stroke="#eaf8ff" stroke-width="0.7"/>
+        <polygon points="380,165 398,230 362,230" fill="url(#iceSpire)" stroke="#f2fbff" stroke-width="0.7"/>
+        <polygon points="380,165 386,195 374,195" fill="#ffffff" opacity="0.35"/>
+      </g>
+
+      <!-- flanking crystal towers -->
+      <g id="ice-flank-l">
+        <rect x="86" y="188" width="48" height="152" fill="url(#iceStone)" stroke="#eaf8ff" stroke-width="0.85"/>
+        <polygon points="110,108 138,188 82,188" fill="url(#iceSpire)" stroke="#f2fbff" stroke-width="0.85"/>
+        <polygon points="110,108 122,150 98,150" fill="#ffffff" opacity="0.32"/>
+        <line x1="98" y1="185" x2="94" y2="230" stroke="#eaf8ff" stroke-width="1" opacity="0.5"/>
+        <line x1="122" y1="185" x2="126" y2="235" stroke="#eaf8ff" stroke-width="1" opacity="0.5"/>
+        <circle cx="110" cy="110" r="2.6" fill="#eaf8ff"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.6s" repeatCount="indefinite"/></circle>
+      </g>
+      <g id="ice-flank-r">
+        <rect x="286" y="188" width="48" height="152" fill="url(#iceStone)" stroke="#eaf8ff" stroke-width="0.85"/>
+        <polygon points="310,108 338,188 282,188" fill="url(#iceSpire)" stroke="#f2fbff" stroke-width="0.85"/>
+        <polygon points="310,108 322,150 298,150" fill="#ffffff" opacity="0.32"/>
+        <line x1="298" y1="185" x2="294" y2="230" stroke="#eaf8ff" stroke-width="1" opacity="0.5"/>
+        <line x1="322" y1="185" x2="326" y2="235" stroke="#eaf8ff" stroke-width="1" opacity="0.5"/>
+        <circle cx="310" cy="110" r="2.6" fill="#eaf8ff"><animate attributeName="opacity" values="1;0.5;1" dur="3s" repeatCount="indefinite"/></circle>
+      </g>
+
+      <!-- frozen terrain ridge connecting the base -->
+      <polygon points="56,340 80,318 130,336 180,314 240,336 290,318 340,340 340,340 56,340" fill="url(#iceStone)" opacity="0.5"/>
+
+      <!-- central ice keep -->
+      <g id="ice-main">
+        <rect x="168" y="130" width="84" height="210" fill="url(#iceStone)" stroke="#f2fbff" stroke-width="1.1"/>
+        <!-- crystalline faceted spire -->
+        <polygon points="210,25 254,130 166,130" fill="url(#iceSpire)" stroke="#f8fcff" stroke-width="1.1"/>
+        <polygon points="210,25 232,90 188,90" fill="#ffffff" opacity="0.4"/>
+        <polygon points="210,25 218,60 202,60" fill="#ffffff" opacity="0.55"/>
+        <!-- facet lines -->
+        <line x1="210" y1="25" x2="190" y2="128" stroke="#0f2338" stroke-opacity="0.3" stroke-width="1"/>
+        <line x1="210" y1="25" x2="230" y2="128" stroke="#0f2338" stroke-opacity="0.3" stroke-width="1"/>
+        <!-- banding -->
+        <rect x="168" y="175" width="84" height="2.2" fill="#0f2338" opacity="0.28"/>
+        <rect x="168" y="220" width="84" height="2.2" fill="#0f2338" opacity="0.28"/>
+        <rect x="168" y="265" width="84" height="2.2" fill="#0f2338" opacity="0.28"/>
+        <rect x="168" y="310" width="84" height="2.2" fill="#0f2338" opacity="0.28"/>
+        <!-- frost rosette -->
+        <circle cx="210" cy="150" r="10" fill="none" stroke="#f2fbff" stroke-width="1.1"/>
+        <circle cx="210" cy="150" r="4.6" fill="url(#iceWindowGlow)"/>
+        <!-- icicles -->
+        <polygon points="178,340 182,356 186,340" fill="#dff3ff" opacity="0.7"/>
+        <polygon points="200,340 204,360 208,340" fill="#dff3ff" opacity="0.7"/>
+        <polygon points="222,340 226,354 230,340" fill="#dff3ff" opacity="0.7"/>
+        <polygon points="244,340 248,357 252,340" fill="#dff3ff" opacity="0.7"/>
+        <circle cx="210" cy="28" r="3.2" fill="#eaf8ff">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.8s" repeatCount="indefinite"/>
+        </circle>
+      </g>
+
+      <!-- ===== windows injected at runtime for ice-main, ice-flank-l/r ===== -->
+    </symbol>
+
+    <!-- ===================== KINGDOM TOWER (TANGLED) ===================== -->
+    <linearGradient id="kingdomStone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3a2412"/>
+      <stop offset="26%" stop-color="#a86f3a"/>
+      <stop offset="50%" stop-color="#ffd89b"/>
+      <stop offset="76%" stop-color="#8a5a2e"/>
+      <stop offset="100%" stop-color="#2c1a0c"/>
+    </linearGradient>
+    <linearGradient id="kingdomRoof" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4a2a12"/>
+      <stop offset="28%" stop-color="#d98a3d"/>
+      <stop offset="52%" stop-color="#ffdca0"/>
+      <stop offset="78%" stop-color="#a5602a"/>
+      <stop offset="100%" stop-color="#341d0d"/>
+    </linearGradient>
+    <radialGradient id="kingdomWindowGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff2cf" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ffb35c" stop-opacity="0"/>
+    </radialGradient>
+
+    <symbol id="kingdom-tower-art" viewBox="0 0 160 340">
+      <ellipse cx="80" cy="250" rx="90" ry="90" fill="url(#haloGlow)" opacity="0.5"/>
+      <g id="kt-body">
+        <rect x="46" y="110" width="68" height="190" fill="url(#kingdomStone)" stroke="#ffe0ad" stroke-width="0.9"/>
+        <polygon points="80,20 122,110 38,110" fill="url(#kingdomRoof)" stroke="#ffe9c8" stroke-width="0.9"/>
+        <!-- balcony ring -->
+        <rect x="40" y="150" width="80" height="8" fill="url(#kingdomRoof)" opacity="0.7"/>
+        <!-- banding -->
+        <rect x="46" y="185" width="68" height="2" fill="#2c1a0c" opacity="0.3"/>
+        <rect x="46" y="225" width="68" height="2" fill="#2c1a0c" opacity="0.3"/>
+        <rect x="46" y="265" width="68" height="2" fill="#2c1a0c" opacity="0.3"/>
+        <!-- flag -->
+        <line x1="80" y1="20" x2="80" y2="-2" stroke="#ffe9c8" stroke-width="1.2"/>
+        <g transform="translate(80,-2)">
+          <polygon points="0,0 18,4 0,8" fill="#ff9ac4">
+            <animateTransform attributeName="transform" type="rotate" values="-6 0 0;6 0 0;-6 0 0" dur="3.6s" repeatCount="indefinite"/>
+          </polygon>
+        </g>
+        <circle cx="80" cy="22" r="2.6" fill="#ffe9c2"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.6s" repeatCount="indefinite"/></circle>
+      </g>
+      <!-- windows injected at runtime for kt-body -->
+    </symbol>
+
+    <!-- ===================== MAIN STREET CLOCKTOWER ===================== -->
+    <symbol id="clocktower-art" viewBox="0 0 100 240">
+      <ellipse cx="50" cy="180" rx="60" ry="55" fill="url(#haloGlow)" opacity="0.6"/>
+      <rect x="32" y="90" width="36" height="130" fill="url(#stoneGrad)" stroke="#a9cdff" stroke-width="0.8"/>
+      <polygon points="50,18 74,90 26,90" fill="url(#spireGrad)" stroke="#c3ddff" stroke-width="0.8"/>
+      <rect x="32" y="130" width="36" height="2" fill="#0c1230" opacity="0.3"/>
+      <rect x="32" y="165" width="36" height="2" fill="#0c1230" opacity="0.3"/>
+      <circle cx="50" cy="62" r="17" fill="#12172f" stroke="#e4f0ff" stroke-width="1.4"/>
+      <circle cx="50" cy="62" r="2" fill="#ffe9c2"/>
+      <line x1="50" y1="62" x2="50" y2="50" stroke="#ffe9c2" stroke-width="1.4"/>
+      <line x1="50" y1="62" x2="59" y2="65" stroke="#ffe9c2" stroke-width="1.2"/>
+      <circle cx="50" cy="45" r="1.1" fill="#e4f0ff"/><circle cx="50" cy="79" r="1.1" fill="#e4f0ff"/>
+      <circle cx="33" cy="62" r="1.1" fill="#e4f0ff"/><circle cx="67" cy="62" r="1.1" fill="#e4f0ff"/>
+      <rect x="40" y="140" width="8" height="13" rx="1.2" fill="url(#windowGlow)"/>
+      <rect x="52" y="140" width="8" height="13" rx="1.2" fill="url(#windowGlowBlue)"/>
+      <rect x="40" y="175" width="8" height="13" rx="1.2" fill="url(#windowGlowBlue)"/>
+      <rect x="52" y="175" width="8" height="13" rx="1.2" fill="url(#windowGlow)"/>
+      <line x1="50" y1="18" x2="50" y2="0" stroke="#eef5ff" stroke-width="1.1"/>
+      <g transform="translate(50,0)">
+        <polygon points="0,0 15,4 0,8" fill="#ffd89b">
+          <animateTransform attributeName="transform" type="rotate" values="-7 0 0;7 0 0;-7 0 0" dur="3.5s" repeatCount="indefinite"/>
+        </polygon>
+      </g>
+    </symbol>
+
+    <!-- ===================== GARDEN GAZEBO ===================== -->
+    <linearGradient id="gazeboGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3a2340"/>
+      <stop offset="28%" stop-color="#c98fb0"/>
+      <stop offset="52%" stop-color="#ffd6e6"/>
+      <stop offset="78%" stop-color="#9a6a8a"/>
+      <stop offset="100%" stop-color="#2a1830"/>
+    </linearGradient>
+    <linearGradient id="domeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd89b"/>
+      <stop offset="100%" stop-color="#c98fb0"/>
+    </linearGradient>
+    <radialGradient id="lanternGlowSoft" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff3d6" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#ffb6c9" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="gazebo-art" viewBox="0 0 240 280">
+      <ellipse cx="120" cy="220" rx="130" ry="70" fill="url(#haloGlow)" opacity="0.5"/>
+      <rect x="30" y="242" width="180" height="10" rx="3" fill="url(#gazeboGrad)"/>
+      <g stroke="#ffe6f0" stroke-width="0.7">
+        <rect x="46" y="140" width="10" height="102" fill="url(#gazeboGrad)"/>
+        <rect x="90" y="140" width="10" height="102" fill="url(#gazeboGrad)"/>
+        <rect x="140" y="140" width="10" height="102" fill="url(#gazeboGrad)"/>
+        <rect x="184" y="140" width="10" height="102" fill="url(#gazeboGrad)"/>
+      </g>
+      <path d="M40,140 Q120,48 200,140 Z" fill="url(#domeGrad)" stroke="#ffeef5" stroke-width="1"/>
+      <path d="M40,140 Q120,90 200,140" fill="none" stroke="#7a4a5e" stroke-opacity="0.35" stroke-width="1"/>
+      <line x1="120" y1="48" x2="120" y2="26" stroke="#ffeef5" stroke-width="1.2"/>
+      <circle cx="120" cy="22" r="3.4" fill="#ffe9c2"><animate attributeName="opacity" values="1;0.4;1" dur="2.8s" repeatCount="indefinite"/></circle>
+      <circle cx="120" cy="185" r="14" fill="url(#lanternGlowSoft)"/>
+      <ellipse cx="120" cy="188" rx="6" ry="9" fill="#ffe9c2" opacity="0.85"/>
+      <line x1="120" y1="140" x2="120" y2="179" stroke="#ffe6f0" stroke-width="1" opacity="0.7"/>
+      <circle cx="60" cy="120" r="1.8" fill="#ffe9c2"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.2s" repeatCount="indefinite"/></circle>
+      <circle cx="180" cy="120" r="1.8" fill="#ffe9c2"><animate attributeName="opacity" values="1;0.4;1" dur="2.5s" repeatCount="indefinite"/></circle>
+      <circle cx="120" cy="95" r="1.8" fill="#ffe9c2"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.9s" repeatCount="indefinite"/></circle>
+    </symbol>
+
+    <!-- ===================== RIVER RUINS ===================== -->
+    <linearGradient id="ruinGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d1f1c"/>
+      <stop offset="28%" stop-color="#3f6f60"/>
+      <stop offset="52%" stop-color="#8fd8c4"/>
+      <stop offset="78%" stop-color="#2c5347"/>
+      <stop offset="100%" stop-color="#0a1815"/>
+    </linearGradient>
+    <radialGradient id="mossGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c8ffe8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#8fd8c4" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="ruins-art" viewBox="0 0 320 240">
+      <ellipse cx="160" cy="180" rx="170" ry="90" fill="url(#haloGlow)" opacity="0.4"/>
+      <g id="ruin-pillar-l">
+        <rect x="40" y="70" width="34" height="150" fill="url(#ruinGrad)" stroke="#a8e8d4" stroke-width="0.8"/>
+        <rect x="34" y="60" width="46" height="14" fill="url(#ruinGrad)" stroke="#a8e8d4" stroke-width="0.8"/>
+        <polygon points="40,70 74,70 68,50 46,50" fill="url(#ruinGrad)" opacity="0.8"/>
+      </g>
+      <g id="ruin-pillar-r">
+        <rect x="246" y="90" width="34" height="130" fill="url(#ruinGrad)" stroke="#a8e8d4" stroke-width="0.8"/>
+        <rect x="240" y="80" width="46" height="14" fill="url(#ruinGrad)" stroke="#a8e8d4" stroke-width="0.8"/>
+      </g>
+      <path d="M74,120 Q160,30 246,110" fill="none" stroke="url(#ruinGrad)" stroke-width="16" stroke-linecap="round" opacity="0.85"/>
+      <path d="M74,120 Q160,30 246,110" fill="none" stroke="#a8e8d4" stroke-width="1" opacity="0.5"/>
+      <circle cx="160" cy="70" r="16" fill="url(#mossGlow)"/>
+      <circle cx="95" cy="150" r="8" fill="url(#mossGlow)" opacity="0.7"/>
+      <circle cx="230" cy="140" r="9" fill="url(#mossGlow)" opacity="0.7"/>
+      <path d="M46,150 q-8,20 2,40 q6,-4 4,-18 q8,10 4,26" fill="none" stroke="#5aa88f" stroke-width="2" opacity="0.6"/>
+      <path d="M258,160 q10,16 2,36 q-6,-4 -4,-16 q-8,8 -4,22" fill="none" stroke="#5aa88f" stroke-width="2" opacity="0.6"/>
+      <circle cx="120" cy="100" r="1.6" fill="#eaffe0"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="200" cy="95" r="1.6" fill="#eaffe0"><animate attributeName="opacity" values="1;0.3;1" dur="2.7s" repeatCount="indefinite"/></circle>
+    </symbol>
+
+    <!-- ===================== STARLIGHT OBSERVATORY TOWER ===================== -->
+    <linearGradient id="domeMetalGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#141a3a"/>
+      <stop offset="28%" stop-color="#4a5aa0"/>
+      <stop offset="52%" stop-color="#bcd4ff"/>
+      <stop offset="78%" stop-color="#333f7a"/>
+      <stop offset="100%" stop-color="#10142e"/>
+    </linearGradient>
+    <symbol id="observatory-art" viewBox="0 0 200 340">
+      <ellipse cx="100" cy="260" rx="110" ry="80" fill="url(#haloGlow)" opacity="0.45"/>
+      <rect x="70" y="150" width="60" height="150" fill="url(#stoneGrad)" stroke="#a9cdff" stroke-width="0.9"/>
+      <rect x="70" y="150" width="60" height="150" fill="url(#roofShade)"/>
+      <rect x="70" y="185" width="60" height="2" fill="#0c1230" opacity="0.3"/>
+      <rect x="70" y="220" width="60" height="2" fill="#0c1230" opacity="0.3"/>
+      <rect x="70" y="255" width="60" height="2" fill="#0c1230" opacity="0.3"/>
+      <path d="M62,150 A38,42 0 0 1 138,150 Z" fill="url(#domeMetalGrad)" stroke="#dcecff" stroke-width="1"/>
+      <path d="M100,108 L146,84 L150,92 L104,116 Z" fill="url(#domeMetalGrad)" stroke="#dcecff" stroke-width="0.8"/>
+      <circle cx="149" cy="88" r="4" fill="url(#windowGlowBlue)"/>
+      <rect x="90" y="160" width="20" height="26" rx="2" fill="url(#windowGlowBlue)"/>
+      <circle cx="100" cy="108" r="2.6" fill="#eaf2ff"><animate attributeName="opacity" values="1;0.4;1" dur="2.6s" repeatCount="indefinite"/></circle>
+    </symbol>
+
+    <!-- ===================== STAR FERRIS WHEEL ===================== -->
+    <linearGradient id="wheelMetal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10142e"/>
+      <stop offset="28%" stop-color="#4a5aa0"/>
+      <stop offset="52%" stop-color="#cfe0ff"/>
+      <stop offset="78%" stop-color="#333f7a"/>
+      <stop offset="100%" stop-color="#0d1129"/>
+    </linearGradient>
+    <symbol id="ferris-wheel-art" viewBox="0 0 360 420">
+      <ellipse cx="180" cy="330" rx="190" ry="90" fill="url(#haloGlow)" opacity="0.4"/>
+      <line x1="60" y1="410" x2="180" y2="180" stroke="url(#stoneGrad)" stroke-width="10"/>
+      <line x1="300" y1="410" x2="180" y2="180" stroke="url(#stoneGrad)" stroke-width="10"/>
+      <line x1="60" y1="410" x2="300" y2="410" stroke="url(#stoneGrad)" stroke-width="8"/>
+      <circle cx="180" cy="180" r="150" fill="none" stroke="url(#wheelMetal)" stroke-width="7"/>
+      <circle cx="180" cy="180" r="150" fill="none" stroke="#dcecff" stroke-width="0.6" opacity="0.5"/>
+      <g id="wheel-spin">
+        <line x1="180" y1="180" x2="330" y2="180" stroke="url(#wheelMetal)" stroke-width="3"/>
+        <line x1="180" y1="180" x2="286" y2="286" stroke="url(#wheelMetal)" stroke-width="3"/>
+        <line x1="180" y1="180" x2="180" y2="330" stroke="url(#wheelMetal)" stroke-width="3"/>
+        <line x1="180" y1="180" x2="74"  y2="286" stroke="url(#wheelMetal)" stroke-width="3"/>
+        <line x1="180" y1="180" x2="30"  y2="180" stroke="url(#wheelMetal)" stroke-width="3"/>
+        <line x1="180" y1="180" x2="74"  y2="74"  stroke="url(#wheelMetal)" stroke-width="3"/>
+        <line x1="180" y1="180" x2="180" y2="30"  stroke="url(#wheelMetal)" stroke-width="3"/>
+        <line x1="180" y1="180" x2="286" y2="74"  stroke="url(#wheelMetal)" stroke-width="3"/>
+        <rect x="320" y="167" width="22" height="26" rx="4" fill="url(#windowGlow)"/>
+        <rect x="276" y="273" width="22" height="26" rx="4" fill="url(#windowGlowBlue)"/>
+        <rect x="169" y="317" width="22" height="26" rx="4" fill="url(#windowGlow)"/>
+        <rect x="63"  y="273" width="22" height="26" rx="4" fill="url(#windowGlowBlue)"/>
+        <rect x="19"  y="167" width="22" height="26" rx="4" fill="url(#windowGlow)"/>
+        <rect x="63"  y="61"  width="22" height="26" rx="4" fill="url(#windowGlowBlue)"/>
+        <rect x="169" y="17"  width="22" height="26" rx="4" fill="url(#windowGlow)"/>
+        <rect x="276" y="61"  width="22" height="26" rx="4" fill="url(#windowGlowBlue)"/>
+      </g>
+      <circle cx="180" cy="180" r="16" fill="url(#windowGlow)"/>
+      <circle cx="180" cy="180" r="6" fill="#fff3d6"/>
+    </symbol>
+
+    <!-- ===================== PIRATE SHIP SWING ===================== -->
+    <linearGradient id="hullGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8a5a2e"/>
+      <stop offset="100%" stop-color="#2c1a0c"/>
+    </linearGradient>
+    <symbol id="pirate-ship-art" viewBox="0 0 300 280">
+      <ellipse cx="150" cy="220" rx="150" ry="70" fill="url(#haloGlow)" opacity="0.4"/>
+      <line x1="40" y1="270" x2="150" y2="40" stroke="url(#stoneGrad)" stroke-width="9"/>
+      <line x1="120" y1="270" x2="150" y2="40" stroke="url(#stoneGrad)" stroke-width="9"/>
+      <line x1="260" y1="270" x2="150" y2="40" stroke="url(#stoneGrad)" stroke-width="9"/>
+      <line x1="180" y1="270" x2="150" y2="40" stroke="url(#stoneGrad)" stroke-width="9"/>
+      <line x1="60" y1="42" x2="240" y2="42" stroke="url(#wheelMetal)" stroke-width="7"/>
+      <g id="ship-swing">
+        <line x1="110" y1="42" x2="100" y2="150" stroke="#c9c2b0" stroke-width="2"/>
+        <line x1="190" y1="42" x2="200" y2="150" stroke="#c9c2b0" stroke-width="2"/>
+        <path d="M80,150 C80,192 130,214 150,214 C170,214 220,192 220,150 L204,138 L96,138 Z" fill="url(#hullGrad)" stroke="#ffdca8" stroke-width="1"/>
+        <line x1="150" y1="138" x2="150" y2="62" stroke="#5a3a1c" stroke-width="3"/>
+        <polygon points="150,66 150,126 196,114" fill="#f3e6cf" opacity="0.9"/>
+        <polygon points="150,66 150,126 108,114" fill="#e6d6b8" opacity="0.7"/>
+        <line x1="150" y1="62" x2="150" y2="44" stroke="#5a3a1c" stroke-width="1.6"/>
+        <g transform="translate(150,44)">
+          <polygon points="0,0 18,5 0,10" fill="#3a2412">
+            <animateTransform attributeName="transform" type="rotate" values="-8 0 0;8 0 0;-8 0 0" dur="4s" repeatCount="indefinite"/>
+          </polygon>
+        </g>
+        <circle cx="100" cy="150" r="2.2" fill="#ffe9c2"><animate attributeName="opacity" values="1;0.4;1" dur="2.4s" repeatCount="indefinite"/></circle>
+        <circle cx="150" cy="160" r="2.2" fill="#ffe9c2"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.7s" repeatCount="indefinite"/></circle>
+        <circle cx="200" cy="150" r="2.2" fill="#ffe9c2"><animate attributeName="opacity" values="1;0.4;1" dur="3s" repeatCount="indefinite"/></circle>
+      </g>
+    </symbol>
+
+    <!-- ===================== COMET MOUNTAIN COASTER ===================== -->
+    <linearGradient id="cometGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0c0f28"/>
+      <stop offset="30%" stop-color="#38356e"/>
+      <stop offset="55%" stop-color="#6f66b8"/>
+      <stop offset="80%" stop-color="#241f4a"/>
+      <stop offset="100%" stop-color="#08091c"/>
+    </linearGradient>
+    <symbol id="comet-tower-art" viewBox="0 0 260 420">
+      <ellipse cx="130" cy="330" rx="150" ry="90" fill="url(#haloGlow)" opacity="0.4"/>
+      <polygon points="10,410 40,300 65,335 90,220 118,275 140,110 165,255 195,195 222,330 250,300 260,410"
+        fill="url(#cometGrad)" stroke="#a99cf0" stroke-width="1"/>
+      <path d="M50,380 C90,340 70,300 110,270 C150,240 130,190 150,150 C165,125 150,120 140,112"
+        fill="none" stroke="#8fd8ff" stroke-width="2" stroke-linecap="round" opacity="0.85" stroke-dasharray="6 10">
+        <animate attributeName="stroke-dashoffset" values="0;-160" dur="4s" repeatCount="indefinite"/>
+      </path>
+      <path d="M210,380 C175,345 200,300 165,265 C155,255 158,235 150,220"
+        fill="none" stroke="#ffb6c9" stroke-width="2" stroke-linecap="round" opacity="0.7" stroke-dasharray="5 9">
+        <animate attributeName="stroke-dashoffset" values="0;140" dur="3.4s" repeatCount="indefinite"/>
+      </path>
+      <circle cx="80" cy="330" r="1.8" fill="#eaf2ff"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.2s" repeatCount="indefinite"/></circle>
+      <circle cx="150" cy="260" r="1.8" fill="#eaf2ff"><animate attributeName="opacity" values="1;0.4;1" dur="2.6s" repeatCount="indefinite"/></circle>
+      <circle cx="190" cy="230" r="1.8" fill="#eaf2ff"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.9s" repeatCount="indefinite"/></circle>
+      <g>
+        <circle cx="140" cy="112" r="4" fill="#fff3d6"/>
+        <circle cx="140" cy="112" r="9" fill="url(#windowGlow)"/>
+        <animateMotion path="M0,0 a20,10 0 1,0 0.1,0 z" dur="6s" repeatCount="indefinite"/>
+      </g>
+    </symbol>
+
+    <!-- ===================== DROP TOWER ===================== -->
+    <symbol id="drop-tower-art" viewBox="0 0 140 420">
+      <ellipse cx="70" cy="360" rx="90" ry="55" fill="url(#haloGlow)" opacity="0.4"/>
+      <line x1="30" y1="410" x2="55" y2="70" stroke="url(#stoneGrad)" stroke-width="4"/>
+      <line x1="110" y1="410" x2="85" y2="70" stroke="url(#stoneGrad)" stroke-width="4"/>
+      <rect x="55" y="60" width="30" height="340" fill="url(#stoneGrad)" stroke="#a9cdff" stroke-width="0.9"/>
+      <rect x="55" y="60" width="30" height="340" fill="url(#roofShade)"/>
+      <rect x="60" y="90" width="4" height="300" fill="#8fd8ff" opacity="0.55">
+        <animate attributeName="opacity" values="0.2;0.8;0.2" dur="1.8s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="76" y="90" width="4" height="300" fill="#ffd89b" opacity="0.55">
+        <animate attributeName="opacity" values="0.8;0.2;0.8" dur="1.8s" repeatCount="indefinite"/>
+      </rect>
+      <g id="drop-cab">
+        <rect x="42" y="355" width="56" height="24" rx="3" fill="url(#stoneGrad)" stroke="#dcecff" stroke-width="1"/>
+        <rect x="48" y="360" width="10" height="14" rx="1.4" fill="url(#windowGlow)"/>
+        <rect x="63" y="360" width="10" height="14" rx="1.4" fill="url(#windowGlowBlue)"/>
+        <rect x="78" y="360" width="10" height="14" rx="1.4" fill="url(#windowGlow)"/>
+      </g>
+      <line x1="70" y1="60" x2="70" y2="30" stroke="#dcecff" stroke-width="1.4"/>
+      <circle cx="70" cy="26" r="3.4" fill="#ff6a6a">
+        <animate attributeName="opacity" values="1;0.2;1" dur="1.1s" repeatCount="indefinite"/>
+      </circle>
+    </symbol>
+
+    <!-- ===================== STEAM TRAIN (Main Street) ===================== -->
+    <symbol id="steam-train-art" viewBox="0 0 220 100">
+      <rect x="10" y="55" width="60" height="30" rx="4" fill="url(#kingdomStone)" stroke="#ffe0ad" stroke-width="0.8"/>
+      <circle cx="55" cy="55" r="22" fill="url(#kingdomStone)" stroke="#ffe0ad" stroke-width="0.8"/>
+      <rect x="30" y="35" width="10" height="16" fill="url(#kingdomStone)"/>
+      <rect x="70" y="60" width="50" height="26" fill="url(#stoneGrad)" stroke="#a9cdff" stroke-width="0.7"/>
+      <rect x="78" y="66" width="14" height="14" rx="1.4" fill="url(#windowGlow)"/>
+      <rect x="98" y="66" width="14" height="14" rx="1.4" fill="url(#windowGlowBlue)"/>
+      <rect x="120" y="70" width="90" height="18" fill="url(#kingdomStone)" opacity="0.8"/>
+      <rect x="128" y="73" width="12" height="10" rx="1.2" fill="url(#windowGlow)"/>
+      <rect x="146" y="73" width="12" height="10" rx="1.2" fill="url(#windowGlowBlue)"/>
+      <rect x="164" y="73" width="12" height="10" rx="1.2" fill="url(#windowGlow)"/>
+      <rect x="182" y="73" width="12" height="10" rx="1.2" fill="url(#windowGlowBlue)"/>
+      <circle cx="30" cy="90" r="9" fill="#141833" stroke="#dcecff" stroke-width="1"/>
+      <circle cx="60" cy="90" r="9" fill="#141833" stroke="#dcecff" stroke-width="1"/>
+      <circle cx="90" cy="90" r="9" fill="#141833" stroke="#dcecff" stroke-width="1"/>
+      <circle cx="140" cy="90" r="9" fill="#141833" stroke="#dcecff" stroke-width="1"/>
+      <circle cx="190" cy="90" r="9" fill="#141833" stroke="#dcecff" stroke-width="1"/>
+      <circle cx="14" cy="66" r="5" fill="url(#windowGlow)"/>
+    </symbol>
+
+    <!-- ===================== CANDY SHOP ROW ===================== -->
+    <linearGradient id="candyPink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5a1030"/><stop offset="50%" stop-color="#ff9ac4"/><stop offset="100%" stop-color="#5a1030"/>
+    </linearGradient>
+    <linearGradient id="candyMint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0f3d34"/><stop offset="50%" stop-color="#7dffcf"/><stop offset="100%" stop-color="#0f3d34"/>
+    </linearGradient>
+    <linearGradient id="candyGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5a3a10"/><stop offset="50%" stop-color="#ffd89b"/><stop offset="100%" stop-color="#5a3a10"/>
+    </linearGradient>
+    <symbol id="candyshop-art" viewBox="0 0 340 220">
+      <ellipse cx="170" cy="190" rx="180" ry="60" fill="url(#haloGlow)" opacity="0.35"/>
+      <g>
+        <rect x="20" y="90" width="80" height="100" fill="url(#candyPink)" stroke="#ffe6f0" stroke-width="0.8"/>
+        <path d="M20,90 L60,55 L100,90 Z" fill="url(#candyPink)"/>
+        <rect x="40" y="130" width="40" height="40" rx="4" fill="url(#windowGlow)"/>
+        <circle cx="60" cy="48" r="4" fill="#ffe9c2"/>
+      </g>
+      <g>
+        <rect x="130" y="70" width="90" height="120" fill="url(#candyMint)" stroke="#e0fff5" stroke-width="0.8"/>
+        <path d="M130,70 L175,30 L220,70 Z" fill="url(#candyMint)"/>
+        <rect x="150" y="110" width="20" height="30" rx="10" fill="url(#windowGlowBlue)"/>
+        <rect x="180" y="110" width="20" height="30" rx="10" fill="url(#windowGlow)"/>
+        <circle cx="175" cy="24" r="4.4" fill="#ffe9c2"/>
+      </g>
+      <g>
+        <rect x="250" y="95" width="75" height="95" fill="url(#candyGold)" stroke="#fff0d6" stroke-width="0.8"/>
+        <path d="M250,95 L287,62 L325,95 Z" fill="url(#candyGold)"/>
+        <rect x="270" y="130" width="35" height="35" rx="4" fill="url(#windowGlow)"/>
+        <circle cx="287" cy="56" r="4" fill="#ffe9c2"/>
+      </g>
+      <circle cx="60" cy="200" r="6" fill="#ff9ac4"><animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/></circle>
+      <circle cx="175" cy="200" r="6" fill="#7dffcf"><animate attributeName="opacity" values="1;0.5;1" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="287" cy="200" r="6" fill="#ffd89b"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.7s" repeatCount="indefinite"/></circle>
+    </symbol>
+
+    <!-- ===================== CIRCUS BIG TOP ===================== -->
+    <linearGradient id="circusRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3a0a12"/><stop offset="50%" stop-color="#ff4d6d"/><stop offset="100%" stop-color="#3a0a12"/>
+    </linearGradient>
+    <symbol id="circus-art" viewBox="0 0 320 300">
+      <ellipse cx="160" cy="250" rx="170" ry="70" fill="url(#haloGlow)" opacity="0.4"/>
+      <polygon points="160,30 260,220 60,220" fill="url(#circusRed)" stroke="#ffe6ea" stroke-width="1"/>
+      <polygon points="160,30 210,220 160,220" fill="url(#candyGold)" opacity="0.9"/>
+      <polygon points="160,30 110,220 160,220" fill="url(#circusRed)" opacity="0.7"/>
+      <rect x="60" y="220" width="200" height="40" fill="url(#wallGrad)" stroke="#5d76b8" stroke-width="0.6"/>
+      <path d="M120,260 L120,220 Q160,195 200,220 L200,260 Z" fill="url(#gateGlow)" stroke="#ffdca8" stroke-width="1"/>
+      <line x1="160" y1="30" x2="160" y2="6" stroke="#eef5ff" stroke-width="1.3"/>
+      <g transform="translate(160,6)">
+        <polygon points="0,0 22,5 0,10" fill="#ffd89b">
+          <animateTransform attributeName="transform" type="rotate" values="-7 0 0;7 0 0;-7 0 0" dur="3.6s" repeatCount="indefinite"/>
+        </polygon>
+      </g>
+      <circle cx="90" cy="120" r="2" fill="#ffe9c2"><animate attributeName="opacity" values="1;0.4;1" dur="2.2s" repeatCount="indefinite"/></circle>
+      <circle cx="230" cy="120" r="2" fill="#ffe9c2"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.6s" repeatCount="indefinite"/></circle>
+      <circle cx="160" cy="80" r="2.4" fill="#ffe9c2"><animate attributeName="opacity" values="1;0.4;1" dur="2.9s" repeatCount="indefinite"/></circle>
+    </symbol>
+
+    <!-- ===================== MERMAID LAGOON GROTTO ===================== -->
+    <linearGradient id="lagoonGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#08262c"/><stop offset="30%" stop-color="#1a5f68"/>
+      <stop offset="55%" stop-color="#6fe0d8"/><stop offset="80%" stop-color="#164a52"/><stop offset="100%" stop-color="#061c20"/>
+    </linearGradient>
+    <radialGradient id="lagoonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#bff7ec" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#6fe0d8" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="lagoon-art" viewBox="0 0 320 260">
+      <ellipse cx="160" cy="200" rx="170" ry="80" fill="url(#haloGlow)" opacity="0.4"/>
+      <path d="M20,240 Q30,120 110,90 Q140,80 160,100 Q180,80 210,90 Q290,120 300,240 Z" fill="url(#lagoonGrad)" stroke="#a8f0e4" stroke-width="0.9"/>
+      <ellipse cx="160" cy="235" rx="120" ry="18" fill="url(#lagoonGlow)"/>
+      <path d="M110,90 Q100,70 118,52 Q130,68 122,88" fill="#a8f0e4" opacity="0.6"/>
+      <path d="M210,90 Q220,70 202,52 Q190,68 198,88" fill="#a8f0e4" opacity="0.6"/>
+      <circle cx="80" cy="180" r="4" fill="url(#lagoonGlow)"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx="240" cy="170" r="5" fill="url(#lagoonGlow)"><animate attributeName="opacity" values="1;0.4;1" dur="2.8s" repeatCount="indefinite"/></circle>
+      <circle cx="160" cy="150" r="6" fill="url(#lagoonGlow)"><animate attributeName="opacity" values="0.5;1;0.5" dur="3.1s" repeatCount="indefinite"/></circle>
+    </symbol>
+
+    <!-- ===================== STORYBOOK LIBRARY ===================== -->
+    <symbol id="storybook-art" viewBox="0 0 280 260">
+      <ellipse cx="140" cy="210" rx="150" ry="60" fill="url(#haloGlow)" opacity="0.4"/>
+      <rect x="70" y="120" width="140" height="90" fill="url(#kingdomStone)" stroke="#ffe0ad" stroke-width="0.9"/>
+      <polygon points="140,70 220,120 60,120" fill="url(#kingdomRoof)" stroke="#ffdca8" stroke-width="0.9"/>
+      <circle cx="140" cy="100" r="14" fill="none" stroke="#ffe6d0" stroke-width="1.2"/>
+      <circle cx="140" cy="100" r="6" fill="url(#windowGlow)"/>
+      <rect x="90" y="150" width="24" height="34" rx="2" fill="url(#windowGlow)"/>
+      <rect x="166" y="150" width="24" height="34" rx="2" fill="url(#windowGlowBlue)"/>
+      <path d="M100,225 Q140,205 180,225 L180,235 Q140,218 100,235 Z" fill="#fdf6ea" stroke="#c9a87a" stroke-width="1"/>
+      <path d="M140,207 L140,233" stroke="#c9a87a" stroke-width="1"/>
+      <line x1="140" y1="70" x2="140" y2="48" stroke="#ffe6d0" stroke-width="1.2"/>
+      <circle cx="140" cy="44" r="3" fill="#ffe9c2"><animate attributeName="opacity" values="1;0.4;1" dur="2.6s" repeatCount="indefinite"/></circle>
+    </symbol>
+
+    <!-- ===================== BUMPER CARS PAVILION ===================== -->
+    <symbol id="bumpercars-art" viewBox="0 0 320 240">
+      <ellipse cx="160" cy="200" rx="170" ry="60" fill="url(#haloGlow)" opacity="0.4"/>
+      <ellipse cx="160" cy="130" rx="150" ry="30" fill="none" stroke="url(#wheelMetal)" stroke-width="6"/>
+      <line x1="30" y1="130" x2="30" y2="210" stroke="url(#stoneGrad)" stroke-width="6"/>
+      <line x1="290" y1="130" x2="290" y2="210" stroke="url(#stoneGrad)" stroke-width="6"/>
+      <line x1="160" y1="105" x2="160" y2="210" stroke="url(#stoneGrad)" stroke-width="6"/>
+      <path d="M30,130 Q160,80 290,130" fill="none" stroke="url(#wheelMetal)" stroke-width="5"/>
+      <rect x="70" y="195" width="30" height="18" rx="6" fill="#ff9ac4"/>
+      <rect x="130" y="200" width="30" height="18" rx="6" fill="#8fd8ff"/>
+      <rect x="190" y="195" width="30" height="18" rx="6" fill="#ffd89b"/>
+      <rect x="220" y="205" width="30" height="18" rx="6" fill="#b98cff"/>
+      <circle cx="60" cy="118" r="2" fill="#ffe9c2"><animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/></circle>
+      <circle cx="160" cy="98" r="2" fill="#ffe9c2"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.9s" repeatCount="indefinite"/></circle>
+      <circle cx="260" cy="118" r="2" fill="#ffe9c2"><animate attributeName="opacity" values="1;0.3;1" dur="2.1s" repeatCount="indefinite"/></circle>
+    </symbol>
+
+    <!-- ===================== PUPPET THEATER ===================== -->
+    <symbol id="puppet-theater-art" viewBox="0 0 260 240">
+      <ellipse cx="130" cy="200" rx="140" ry="55" fill="url(#haloGlow)" opacity="0.4"/>
+      <rect x="50" y="60" width="160" height="150" fill="url(#kingdomStone)" stroke="#ffe0ad" stroke-width="0.9"/>
+      <rect x="50" y="60" width="160" height="150" fill="url(#roofShade)"/>
+      <rect x="80" y="90" width="100" height="90" fill="#1a0e18"/>
+      <path d="M80,90 Q95,150 80,180 L100,180 Q90,150 100,90 Z" fill="url(#circusRed)"/>
+      <path d="M180,90 Q165,150 180,180 L160,180 Q170,150 160,90 Z" fill="url(#circusRed)"/>
+      <g fill="#ffe9c2">
+        <circle cx="60" cy="70" r="2.4"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle>
+        <circle cx="90" cy="65" r="2.4"><animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/></circle>
+        <circle cx="130" cy="62" r="2.4"><animate attributeName="opacity" values="1;0.3;1" dur="2.2s" repeatCount="indefinite"/></circle>
+        <circle cx="170" cy="65" r="2.4"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.4s" repeatCount="indefinite"/></circle>
+        <circle cx="200" cy="70" r="2.4"><animate attributeName="opacity" values="1;0.3;1" dur="2.6s" repeatCount="indefinite"/></circle>
+      </g>
+    </symbol>
+
+    <!-- ===================== BALLOON MARKET ===================== -->
+    <symbol id="balloon-market-art" viewBox="0 0 300 340">
+      <ellipse cx="150" cy="290" rx="150" ry="50" fill="url(#haloGlow)" opacity="0.35"/>
+      <g>
+        <ellipse cx="70" cy="90" rx="34" ry="42" fill="url(#candyPink)"/>
+        <path d="M70,90 L70,220" stroke="#ffe6f0" stroke-width="1" opacity="0.6"/>
+        <rect x="62" y="220" width="16" height="14" rx="2" fill="#3a2412"/>
+      </g>
+      <g>
+        <ellipse cx="150" cy="60" rx="40" ry="50" fill="url(#candyMint)"/>
+        <path d="M150,60 L150,220" stroke="#e0fff5" stroke-width="1" opacity="0.6"/>
+        <rect x="140" y="220" width="20" height="16" rx="2" fill="#3a2412"/>
+      </g>
+      <g>
+        <ellipse cx="230" cy="100" rx="30" ry="38" fill="url(#candyGold)"/>
+        <path d="M230,100 L230,220" stroke="#fff0d6" stroke-width="1" opacity="0.6"/>
+        <rect x="222" y="220" width="16" height="14" rx="2" fill="#3a2412"/>
+      </g>
+      <rect x="20" y="250" width="260" height="16" fill="url(#wallGrad)" stroke="#5d76b8" stroke-width="0.6"/>
+      <path d="M60,250 L100,220 L200,220 L240,250 Z" fill="url(#circusRed)" opacity="0.85"/>
+      <circle cx="70" cy="90" r="3" fill="#fff" opacity="0.5"><animate attributeName="opacity" values="0.3;0.7;0.3" dur="3s" repeatCount="indefinite"/></circle>
+    </symbol>
+
+    <!-- ===================== STAR CINEMA ===================== -->
+    <symbol id="cinema-art" viewBox="0 0 300 260">
+      <ellipse cx="150" cy="210" rx="160" ry="55" fill="url(#haloGlow)" opacity="0.4"/>
+      <rect x="60" y="90" width="180" height="130" fill="url(#stoneGrad)" stroke="#a9cdff" stroke-width="0.9"/>
+      <rect x="60" y="90" width="180" height="130" fill="url(#roofShade)"/>
+      <polygon points="150,40 200,90 100,90" fill="url(#spireGrad)" stroke="#c3ddff" stroke-width="0.9"/>
+      <rect x="40" y="150" width="220" height="26" fill="url(#gateGlow)" stroke="#ffdca8" stroke-width="1"/>
+      <g fill="#ffe9c2">
+        <circle cx="50" cy="163" r="2.2"><animate attributeName="opacity" values="1;0.3;1" dur="1.4s" repeatCount="indefinite"/></circle>
+        <circle cx="80" cy="163" r="2.2"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.6s" repeatCount="indefinite"/></circle>
+        <circle cx="110" cy="163" r="2.2"><animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/></circle>
+        <circle cx="190" cy="163" r="2.2"><animate attributeName="opacity" values="0.3;1;0.3" dur="1.7s" repeatCount="indefinite"/></circle>
+        <circle cx="220" cy="163" r="2.2"><animate attributeName="opacity" values="1;0.3;1" dur="1.9s" repeatCount="indefinite"/></circle>
+        <circle cx="250" cy="163" r="2.2"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.1s" repeatCount="indefinite"/></circle>
+      </g>
+      <rect x="90" y="105" width="30" height="34" rx="2" fill="url(#windowGlow)"/>
+      <rect x="140" y="105" width="30" height="34" rx="2" fill="url(#windowGlowBlue)"/>
+      <rect x="190" y="105" width="30" height="34" rx="2" fill="url(#windowGlow)"/>
+      <circle cx="150" cy="44" r="3" fill="#ffe9c2"><animate attributeName="opacity" values="1;0.4;1" dur="2.5s" repeatCount="indefinite"/></circle>
+    </symbol>
+
+    <!-- ===================== FROZEN FRIENDS (original silhouettes) ===================== -->
+    <symbol id="frozen-friends-art" viewBox="0 0 420 200">
+      <ellipse cx="210" cy="185" rx="200" ry="20" fill="url(#haloGlow)" opacity="0.3"/>
+
+      <g id="frosty-snowman" opacity="0.96">
+        <circle cx="60" cy="172" r="24" fill="#eef8ff" stroke="#a8d8ea" stroke-width="1"/>
+        <circle cx="60" cy="136" r="17" fill="#eef8ff" stroke="#a8d8ea" stroke-width="1"/>
+        <circle cx="60" cy="106" r="12" fill="#eef8ff" stroke="#a8d8ea" stroke-width="1"/>
+        <polygon points="52,96 68,96 64,80 56,80" fill="#2a3050"/>
+        <rect x="49" y="78" width="22" height="4" fill="#2a3050"/>
+        <polygon points="60,108 75,105 60,111" fill="#ff9a56"/>
+        <circle cx="55" cy="102" r="1.6" fill="#1a1a2e"/>
+        <circle cx="65" cy="102" r="1.6" fill="#1a1a2e"/>
+        <circle cx="60" cy="130" r="1.6" fill="#1a1a2e"/>
+        <circle cx="60" cy="140" r="1.6" fill="#1a1a2e"/>
+        <circle cx="60" cy="150" r="1.6" fill="#1a1a2e"/>
+        <line x1="44" y1="130" x2="20" y2="115" stroke="#6a5a3a" stroke-width="2.4" stroke-linecap="round"/>
+        <line x1="76" y1="130" x2="100" y2="118" stroke="#6a5a3a" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+
+      <g id="reindeer-friend" fill="#0e1230" stroke="#8fd8ff" stroke-width="0.6" opacity="0.92">
+        <ellipse cx="150" cy="158" rx="30" ry="17"/>
+        <rect x="126" y="170" width="5" height="20"/>
+        <rect x="140" y="172" width="5" height="18"/>
+        <rect x="158" y="172" width="5" height="18"/>
+        <rect x="170" y="170" width="5" height="20"/>
+        <path d="M172,150 Q188,140 190,120" fill="none" stroke="#0e1230" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="192" cy="116" r="9"/>
+        <path d="M188,108 Q182,90 172,86 M188,108 Q194,88 204,84 M196,110 Q206,96 216,96 M196,110 Q198,92 208,84" fill="none" stroke="#0e1230" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="196" cy="114" r="1.4" fill="#ffd89b"/>
+      </g>
+
+      <g id="ice-figure-1" fill="#0e1230" stroke="#8fd8ff" stroke-width="0.6" opacity="0.92">
+        <path d="M235,190 C225,150 228,120 235,100 Q245,85 255,100 C262,120 265,150 255,190 Z"/>
+        <circle cx="245" cy="82" r="11"/>
+        <path d="M240,86 Q252,110 248,150 Q246,160 252,168" fill="none" stroke="#0e1230" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M256,105 Q272,98 280,84" fill="none" stroke="#0e1230" stroke-width="3" stroke-linecap="round"/>
+      </g>
+
+      <g id="ice-figure-2" fill="#0e1230" stroke="#8fd8ff" stroke-width="0.6" opacity="0.92">
+        <path d="M300,190 C293,160 295,135 300,120 Q308,110 316,120 C321,135 323,160 316,190 Z"/>
+        <circle cx="308" cy="104" r="10"/>
+        <path d="M300,108 Q292,120 296,135" fill="none" stroke="#0e1230" stroke-width="3" stroke-linecap="round"/>
+        <path d="M316,108 Q324,120 320,135" fill="none" stroke="#0e1230" stroke-width="3" stroke-linecap="round"/>
+        <path d="M304,118 Q300,140 306,158" fill="none" stroke="#0e1230" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+
+      <g id="ice-figure-3" fill="#0e1230" stroke="#8fd8ff" stroke-width="0.6" opacity="0.92">
+        <path d="M355,190 L350,140 Q350,120 365,118 Q380,120 380,140 L376,190 Z"/>
+        <circle cx="365" cy="104" r="12"/>
+        <path d="M352,112 Q345,100 352,90" fill="none" stroke="#0e1230" stroke-width="4" stroke-linecap="round"/>
+        <line x1="345" y1="92" x2="340" y2="70" stroke="#0e1230" stroke-width="3" stroke-linecap="round"/>
+        <polygon points="336,68 344,68 340,58" fill="#0e1230"/>
+      </g>
+    </symbol>
+
+    <!-- ===================== RAPUNZEL-STYLE TOWER ===================== -->
+    <symbol id="rapunzel-tower-art" viewBox="0 0 200 460">
+      <ellipse cx="100" cy="380" rx="110" ry="70" fill="url(#haloGlow)" opacity="0.4"/>
+      <rect x="70" y="70" width="60" height="330" fill="url(#kingdomStone)" stroke="#ffe0ad" stroke-width="0.9"/>
+      <rect x="70" y="70" width="60" height="330" fill="url(#roofShade)"/>
+      <rect x="70" y="150" width="60" height="2" fill="#0c1230" opacity="0.25"/>
+      <rect x="70" y="230" width="60" height="2" fill="#0c1230" opacity="0.25"/>
+      <rect x="70" y="310" width="60" height="2" fill="#0c1230" opacity="0.25"/>
+      <polygon points="100,15 145,70 55,70" fill="url(#kingdomRoof)" stroke="#ffe8c4" stroke-width="0.9"/>
+      <line x1="100" y1="15" x2="100" y2="-10" stroke="#ffe8c4" stroke-width="1.3"/>
+      <circle cx="100" cy="-13" r="3.2" fill="#ffe9c2"><animate attributeName="opacity" values="1;0.4;1" dur="3s" repeatCount="indefinite"/></circle>
+      <rect x="85" y="120" width="30" height="38" rx="3" fill="url(#kingdomWindowGlow)" stroke="#ffe8c4" stroke-width="1"/>
+      <path d="M92,158 C90,220 88,300 92,400 C93,415 100,420 100,420 C100,420 107,415 108,400 C112,300 110,220 108,158 Z" fill="url(#candyGold)" opacity="0.9"/>
+      <path d="M92,158 C90,220 88,300 92,400" fill="none" stroke="#fff3d6" stroke-width="1" opacity="0.4"/>
+      <circle cx="90" cy="250" r="4" fill="#ff9ac4" opacity="0.85"/>
+      <circle cx="110" cy="320" r="4" fill="#7dffcf" opacity="0.85"/>
+      <circle cx="95" cy="370" r="4" fill="#ffd89b" opacity="0.85"/>
+    </symbol>
+
+    <!-- ===================== TANGLED FRIENDS (original silhouettes) ===================== -->
+    <symbol id="tangled-friends-art" viewBox="0 0 300 200">
+      <ellipse cx="150" cy="185" rx="140" ry="16" fill="url(#haloGlow)" opacity="0.3"/>
+
+      <g id="tangled-figure-1" fill="#2a1408" stroke="#ffd89b" stroke-width="0.6" opacity="0.92">
+        <path d="M92,106 C70,140 60,175 66,192 C90,198 110,198 134,192 C140,175 130,140 108,106 Z" fill="#5a3418" opacity="0.85"/>
+        <path d="M92,106 Q60,150 68,192" fill="none" stroke="#ffe0ad" stroke-width="1" opacity="0.4"/>
+        <path d="M90,190 C84,160 86,135 92,120 Q100,108 108,120 C114,135 116,160 110,190 Z"/>
+        <circle cx="99" cy="102" r="11"/>
+      </g>
+
+      <g id="tangled-figure-2" fill="#2a1408" stroke="#ffd89b" stroke-width="0.6" opacity="0.92">
+        <path d="M195,190 L190,142 Q190,122 205,120 Q220,122 220,142 L216,190 Z"/>
+        <circle cx="205" cy="106" r="12"/>
+        <path d="M192,150 Q182,160 188,175" fill="none" stroke="#2a1408" stroke-width="6" stroke-linecap="round"/>
+        <rect x="176" y="158" width="16" height="20" rx="3" fill="#3a2010"/>
+      </g>
+
+      <g id="lizard-friend" fill="#2f8f5a" opacity="0.9">
+        <ellipse cx="245" cy="180" rx="14" ry="6"/>
+        <circle cx="258" cy="176" r="5"/>
+        <path d="M232,182 Q220,188 214,182" fill="none" stroke="#2f8f5a" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="260" cy="174" r="1.2" fill="#1a1a1a"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Scroll progress bar: fills up as the visitor moves through the night -->
+<div id="scroll-progress" role="progressbar" aria-label="Progres perjalanan malam">
+  <div id="scroll-progress-fill"></div>
+</div>
+
+<!-- Cinematic post-processing layers: soft bloom + ground-level haze,
+     shared across every scene so the whole page feels lit from within -->
+<div class="bloom-layer" aria-hidden="true"></div>
+<div class="volumetric-haze" aria-hidden="true"></div>
+
+<!-- Ambient particle canvas: snow / sparkles / petals / lanterns / fireflies /
+     bubbles / fireworks, mode-switched per scene by script.js -->
+<canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+<!-- ===================== OPENING ===================== -->
+<div id="opening">
+  <canvas id="opening-stars"></canvas>
+  <svg class="opening-castle" viewBox="0 0 420 460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <use href="#grand-castle" xlink:href="#grand-castle" opacity="0.92"/>
+  </svg>
+  <p class="open-line serif" id="open-line-1">Tonight&hellip; I have only one wish.</p>
+  <button id="begin-btn" class="display">MULAI PERJALANAN</button>
+</div>
+
+<!-- ===================== MAIN STORY (all 23 scenes, one continuous scroll) ===================== -->
+<main id="story">
+
+  <!-- MAIN STREET -->
+  <section class="scene" id="mainstreet" data-fx="sparkle">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#2a2050;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#4a3a7a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#4a3a7a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#2a2050; animation-delay:-3s;"></div>
+      <div class="storefronts"></div>
+      <div class="lamp-row">
+        <div class="lamp"></div><div class="lamp"></div><div class="lamp"></div><div class="lamp"></div><div class="lamp"></div><div class="lamp"></div><div class="lamp"></div>
+      </div>
+      <svg class="clocktower" viewBox="0 0 100 240" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#clocktower-art" xlink:href="#clocktower-art"/>
+      </svg>
+      <div class="fountain"></div>
+      <svg class="steam-train" viewBox="0 0 220 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#steam-train-art" xlink:href="#steam-train-art"/>
+      </svg>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Malam Baru Dimulai</span>
+      <h2 class="scene-title serif">Disneyland Main Street</h2>
+      <p class="scene-sub">Lampu-lampu menyala satu demi satu, seolah kota ini menunggumu untuk datang.</p>
+    </div>
+    <div id="scroll-cue">GULIR UNTUK MELANJUTKAN</div>
+  </section>
+
+  <!-- CANDY SHOP ROW -->
+  <section class="scene" id="candyshop" data-fx="sparkle">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#3a1f3a;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#6a3a5a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#6a3a5a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#3a1f3a; animation-delay:-3s;"></div>
+      <svg class="candyshop" viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#candyshop-art" xlink:href="#candyshop-art"/>
+      </svg>
+      <div class="bunting-flags">
+        <span style="--bcolor:#ff9ac4;"></span><span style="--bcolor:#ffd89b;"></span><span style="--bcolor:#7dffcf;"></span>
+        <span style="--bcolor:#8fd8ff;"></span><span style="--bcolor:#b98cff;"></span><span style="--bcolor:#ff9ac4;"></span>
+        <span style="--bcolor:#ffd89b;"></span><span style="--bcolor:#7dffcf;"></span>
+      </div>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Aroma Gula-gula di Udara</span>
+      <h2 class="scene-title serif">Deretan Toko Manisan</h2>
+      <p class="scene-sub">Permen kapas, cokelat hangat, dan kue kecil berbentuk bintang, semuanya berjejer manis menyambut langkahmu.</p>
+    </div>
+  </section>
+
+  <!-- CASTLE -->
+  <section class="scene" id="castle" data-fx="sparkle">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#1c2350;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#3a4a8a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#3a4a8a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#1c2350; animation-delay:-3s;"></div>
+      <div class="light-rays" style="--ray-color:rgba(180,210,255,0.5);"></div>
+      <svg class="water-reflection" viewBox="0 0 420 460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#grand-castle" xlink:href="#grand-castle"/>
+      </svg>
+      <svg class="castle-silhouette castle-glow-pulse" viewBox="0 0 420 460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#grand-castle" xlink:href="#grand-castle"/>
+      </svg>
+      <div class="topiary-row"></div>
+      <div class="string-lights">
+        <i style="left:8%;"></i><i style="left:20%; animation-delay:0.3s;"></i><i style="left:32%; animation-delay:0.6s;"></i>
+        <i style="left:68%; animation-delay:0.9s;"></i><i style="left:80%; animation-delay:0.4s;"></i><i style="left:92%; animation-delay:0.7s;"></i>
+      </div>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Jantung Kerajaan</span>
+      <h2 class="scene-title serif">Istana yang Bersinar</h2>
+
+      <p class="scene-sub serif">"Some places become magical because of who you imagine beside you."</p>
+    </div>
+  </section>
+
+  <!-- CAROUSEL COURT -->
+  <section class="scene" id="carousel" data-fx="sparkle">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#2a1a3a;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#5a3a6a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#5a3a6a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#2a1a3a; animation-delay:-3s;"></div>
+      <div class="carousel-wrap">
+        <div class="carousel-canopy"></div>
+        <div class="carousel-spin">
+          <div class="carousel-pole" style="left:10%;"></div>
+          <div class="carousel-pole" style="left:30%;"></div>
+          <div class="carousel-pole" style="left:50%;"></div>
+          <div class="carousel-pole" style="left:70%;"></div>
+          <div class="carousel-pole" style="left:90%;"></div>
+          <div class="carousel-horse" style="left:calc(10% - 17px);"></div>
+          <div class="carousel-horse" style="left:calc(30% - 17px); bottom:70px;"></div>
+          <div class="carousel-horse" style="left:calc(50% - 17px);"></div>
+          <div class="carousel-horse" style="left:calc(70% - 17px); bottom:70px;"></div>
+          <div class="carousel-horse" style="left:calc(90% - 17px);"></div>
+        </div>
+      </div>
+      <div class="teacup" style="left:8%; color:#ffb6c9; background:rgba(255,182,201,0.35); animation-delay:0s;"></div>
+      <div class="teacup" style="left:20%; color:#8fd8ff; background:rgba(143,216,255,0.35); animation-delay:1.2s;"></div>
+      <div class="teacup" style="right:20%; color:#ffd89b; background:rgba(255,216,155,0.35); animation-delay:0.6s;"></div>
+      <div class="teacup" style="right:8%; color:#b98cff; background:rgba(185,140,255,0.35); animation-delay:1.8s;"></div>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Fantasyland</span>
+      <h2 class="scene-title serif">Komidi Putar dan Cangkir Berputar</h2>
+      <p class="scene-sub">Musik lembut mengiringi setiap putaran, seolah waktu sengaja melambat agar kita bisa menikmatinya lebih lama.</p>
+    </div>
+  </section>
+
+  <!-- BUMPER CARS PAVILION -->
+  <section class="scene" id="bumpercars" data-fx="sparkle">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#161a34;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#3a3a6a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#3a3a6a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#161a34; animation-delay:-3s;"></div>
+      <svg class="bumpercars" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#bumpercars-art" xlink:href="#bumpercars-art"/>
+      </svg>
+      <div class="bunting-flags">
+        <span style="--bcolor:#8fd8ff;"></span><span style="--bcolor:#ffd89b;"></span><span style="--bcolor:#b98cff;"></span>
+        <span style="--bcolor:#7dffcf;"></span><span style="--bcolor:#ff9ac4;"></span><span style="--bcolor:#8fd8ff;"></span>
+      </div>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Wahana yang Bisa Kau Sentuh</span>
+      <h2 class="scene-title serif">Arena Mobil Listrik</h2>
+      <p class="scene-sub">Ketuk salah satu mobil untuk membuatnya melompat kecil, seperti tawa yang tiba-tiba pecah.</p>
+      <div class="bumper-cars-interactive" id="bumper-interactive">
+        <div class="bumper-car" data-color="pink" style="left:20%;"></div>
+        <div class="bumper-car" data-color="blue" style="left:40%;"></div>
+        <div class="bumper-car" data-color="gold" style="left:60%;"></div>
+        <div class="bumper-car" data-color="violet" style="left:80%;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAR FERRIS WHEEL -->
+  <section class="scene" id="ferriswheel" data-fx="sparkle">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#161a3a;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#3a4a7a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#3a4a7a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#161a3a; animation-delay:-3s;"></div>
+      <svg class="ferris-wheel" id="ferris-svg" viewBox="0 0 360 420" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#ferris-wheel-art" xlink:href="#ferris-wheel-art"/>
+      </svg>
+      <div class="string-lights" style="top:auto; bottom:14%;">
+        <i style="left:5%;"></i><i style="left:15%; animation-delay:0.2s;"></i><i style="left:25%; animation-delay:0.4s;"></i>
+        <i style="left:75%; animation-delay:0.6s;"></i><i style="left:85%; animation-delay:0.8s;"></i><i style="left:95%; animation-delay:1s;"></i>
+      </div>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Wahana Tepi Langit</span>
+      <h2 class="scene-title serif">Kincir Bintang</h2>
+      <p class="scene-sub">Dari titik tertinggi, seluruh kerajaan terlihat berpendar seperti taburan permata, dan waktu terasa berhenti sejenak untukmu.</p>
+      <div class="ride-hint">🖱️ Seret kincirnya untuk memutar</div>
+    </div>
+  </section>
+
+  <!-- PUPPET THEATER -->
+  <section class="scene" id="puppettheater" data-fx="sparkle">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#241624;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#4a2a4a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#4a2a4a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#241624; animation-delay:-3s;"></div>
+      <svg class="puppet-theater" viewBox="0 0 260 240" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#puppet-theater-art" xlink:href="#puppet-theater-art"/>
+      </svg>
+      <div class="spotlight-beam" style="left:20%; animation-delay:0s;"></div>
+      <div class="spotlight-beam" style="right:20%; left:auto; animation-delay:1.4s; animation-direction:alternate-reverse;"></div>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Panggung Boneka Kecil</span>
+      <h2 class="scene-title serif">Teater Boneka</h2>
+      <p class="scene-sub">Di balik tirai merah, kisah-kisah kecil dipentaskan setiap malam, sederhana, tapi selalu berhasil membuat siapa pun tersenyum.</p>
+    </div>
+  </section>
+
+  <!-- FROZEN WORLD (large) -->
+  <section class="scene scene-large" id="frozen" data-fx="snow">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#16304a;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#3a6a8a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#3a6a8a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#16304a; animation-delay:-3s;"></div>
+      <div class="aurora-layer">
+        <div class="aurora-band"></div>
+        <div class="aurora-band b2"></div>
+        <div class="aurora-band b3"></div>
+      </div>
+      <div class="snow-trees">
+        <div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div><div class="tree"></div>
+      </div>
+      <div class="light-rays" style="--ray-color:rgba(200,235,255,0.5); top:35%;"></div>
+      <svg class="ice-palace" viewBox="0 0 420 380" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#grand-ice-palace" xlink:href="#grand-ice-palace"/>
+      </svg>
+      <div class="frozen-lake"></div>
+      <svg class="frozen-friends" viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#frozen-friends-art" xlink:href="#frozen-friends-art"/>
+      </svg>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Kerajaan Musim Dingin</span>
+      <h2 class="scene-title serif">Selamat Datang di Negeri Es</h2>
+      <p class="scene-sub">Salju turun perlahan, aurora menari di langit, dan udara terasa seperti dongeng yang membeku dalam waktu.</p>
+    </div>
+
+    <div class="scene-content frozen-sub">
+      <span class="eyebrow">Hutan Bersalju</span>
+      <h3 class="scene-title serif" style="font-size:clamp(1.8rem,4.4vw,2.8rem);">Melewati Hutan yang Sunyi</h3>
+      <p class="scene-sub">Setiap pohon terbungkus kristal, dan setiap langkah meninggalkan jejak yang bersinar lembut.</p>
+    </div>
+
+    <div class="scene-content frozen-sub">
+      <span class="eyebrow">Istana Es</span>
+      <h3 class="scene-title serif" style="font-size:clamp(1.8rem,4.4vw,2.8rem);">Istana yang Dibangun dari Dingin dan Cahaya</h3>
+      <p class="scene-sub serif">"I wish one day we won't have to imagine this anymore."</p>
+    </div>
+
+    <div class="scene-content frozen-sub">
+      <div class="skate-lake"></div>
+      <span class="eyebrow">Danau yang Membeku</span>
+      <h3 class="scene-title serif" style="font-size:clamp(1.8rem,4.4vw,2.8rem);">Meluncur di Atas Cermin Beku</h3>
+      <p class="scene-sub">Pantulan aurora bergoyang lembut di bawah kaki, seakan langit ikut turun untuk menari bersama kita.</p>
+    </div>
+
+    <div class="scene-content frozen-sub">
+      <span class="eyebrow">Gua Kristal</span>
+      <h3 class="scene-title serif" style="font-size:clamp(1.8rem,4.4vw,2.8rem);">Ruang Rahasia di Balik Es</h3>
+      <p class="scene-sub">Di sini, setiap kristal menyimpan kenangan kecil, dan salah satunya, diam-diam, berbentuk sepertimu.</p>
+    </div>
+  </section>
+
+  <!-- STORYBOOK LIBRARY -->
+  <section class="scene" id="storybook" data-fx="firefly">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#241c30;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#4a3a5a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#4a3a5a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#241c30; animation-delay:-3s;"></div>
+      <svg class="storybook" viewBox="0 0 280 260" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#storybook-art" xlink:href="#storybook-art"/>
+      </svg>
+      <div class="floating-book" style="left:14%; top:30%; background:linear-gradient(135deg,#ff9ac4,#c95a86);"></div>
+      <div class="floating-book" style="right:16%; top:22%; background:linear-gradient(135deg,#8fd8ff,#4a7ea8); animation-delay:1.2s;"></div>
+      <div class="floating-book" style="left:26%; top:50%; background:linear-gradient(135deg,#ffd89b,#c98a3a); animation-delay:2.4s;"></div>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Rumah Bagi Semua Dongeng</span>
+      <h2 class="scene-title serif">Perpustakaan Cerita</h2>
+      <p class="scene-sub serif">"Every fairytale ever told is kept safe here, including the one we're still writing."</p>
+    </div>
+  </section>
+
+  <!-- MAGICAL GARDEN -->
+  <section class="scene" id="garden" data-fx="firefly">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#1e1a34;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#4a3a6a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#4a3a6a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#1e1a34; animation-delay:-3s;"></div>
+      <div class="rose-arch"></div>
+      <div class="rose-arch right"></div>
+      <svg class="gazebo" viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#gazebo-art" xlink:href="#gazebo-art"/>
+      </svg>
+      <div class="wishing-well"></div>
+      <div class="flower-bed">
+        <div class="flower" style="--fcolor:#ff9ac4;"></div><div class="flower" style="--fcolor:#ffd89b; animation-delay:0.3s;"></div>
+        <div class="flower" style="--fcolor:#b98cff; animation-delay:0.6s;"></div><div class="flower" style="--fcolor:#7dffcf; animation-delay:0.9s;"></div>
+        <div class="flower" style="--fcolor:#ff9ac4; animation-delay:0.2s;"></div><div class="flower" style="--fcolor:#8fd8ff; animation-delay:0.5s;"></div>
+        <div class="flower" style="--fcolor:#ffd89b; animation-delay:0.8s;"></div><div class="flower" style="--fcolor:#ff9ac4; animation-delay:1.1s;"></div>
+        <div class="flower" style="--fcolor:#b98cff; animation-delay:0.4s;"></div><div class="flower" style="--fcolor:#7dffcf; animation-delay:0.7s;"></div>
+      </div>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Taman yang Tersembunyi</span>
+      <h2 class="scene-title serif">Taman Ajaib</h2>
+      <p class="scene-sub">Kunang-kunang berkumpul di antara mawar malam, dan sumur harapan berbisik pelan setiap kali ada yang melempar koin.</p>
+      <div class="quote-block">
+        <p>"If today I can't take you there&hellip;"</p>
+        <p>"Then let this little world bring a piece of Disneyland to you."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BALLOON MARKET -->
+  <section class="scene" id="balloonmarket" data-fx="sparkle">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#201a3a;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#4a3a6a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#4a3a6a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#201a3a; animation-delay:-3s;"></div>
+      <svg class="balloon-market" viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#balloon-market-art" xlink:href="#balloon-market-art"/>
+      </svg>
+      <div class="bunting-flags" style="top:4%;">
+        <span style="--bcolor:#ff9ac4;"></span><span style="--bcolor:#7dffcf;"></span><span style="--bcolor:#ffd89b;"></span>
+        <span style="--bcolor:#8fd8ff;"></span><span style="--bcolor:#b98cff;"></span>
+      </div>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Sebelum Melanjutkan Perjalanan</span>
+      <h2 class="scene-title serif">Pasar Balon Malam</h2>
+      <p class="scene-sub">Ketuk salah satu balon untuk melepaskannya ke langit, sebuah harapan kecil, terbang bebas malam ini.</p>
+      <div class="balloon-pop-zone" id="balloon-pop-zone">
+        <div class="pop-balloon" style="left:23%; background:radial-gradient(circle at 35% 30%, #fff, #ff9ac4 70%);"></div>
+        <div class="pop-balloon" style="left:50%; background:radial-gradient(circle at 35% 30%, #fff, #7dffcf 70%);"></div>
+        <div class="pop-balloon" style="left:77%; background:radial-gradient(circle at 35% 30%, #fff, #ffd89b 70%);"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIVERBOAT ADVENTURE -->
+  <section class="scene" id="riverboat" data-fx="bubble">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#0c221e;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#2a5a4a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#2a5a4a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#0c221e; animation-delay:-3s;"></div>
+      <svg class="ruins" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#ruins-art" xlink:href="#ruins-art"/>
+      </svg>
+      <div class="jungle-leaf" style="left:4%; transform:rotate(-8deg);"></div>
+      <div class="jungle-leaf" style="left:14%; transform:rotate(6deg); border-bottom-width:70px;"></div>
+      <div class="jungle-leaf" style="right:4%; transform:rotate(8deg);"></div>
+      <div class="jungle-leaf" style="right:14%; transform:rotate(-6deg); border-bottom-width:70px;"></div>
+      <div class="boat"></div>
+      <div class="river-mist"></div>
+      <div class="river"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Menyusuri Sungai Malam</span>
+      <h2 class="scene-title serif">Perahu Kecil, Petualangan Besar</h2>
+      <p class="scene-sub">Air beriak tenang, gelembung cahaya naik ke permukaan, dan cerita-cerita lama terasa hidup kembali di sepanjang tepian.</p>
+    </div>
+  </section>
+
+  <!-- MERMAID LAGOON GROTTO -->
+  <section class="scene" id="lagoon" data-fx="bubble">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#0c2824;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#2a6a5a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#2a6a5a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#0c2824; animation-delay:-3s;"></div>
+      <svg class="lagoon-grotto" viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#lagoon-art" xlink:href="#lagoon-art"/>
+      </svg>
+      <div class="shore-rock" style="left:6%; width:60px; height:26px;"></div>
+      <div class="shore-rock" style="left:16%; width:34px; height:16px;"></div>
+      <div class="shore-rock" style="right:8%; width:70px; height:30px;"></div>
+      <div class="shore-rock" style="right:22%; width:30px; height:14px;"></div>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Gua di Balik Air Terjun</span>
+      <h2 class="scene-title serif">Laguna Cahaya</h2>
+      <p class="scene-sub">Air terjun perlahan menyingkap gua tersembunyi, dan di dalamnya, cahaya berpendar seolah lautan sendiri sedang bernapas.</p>
+    </div>
+  </section>
+
+  <!-- PIRATE SHIP SWING -->
+  <section class="scene" id="pirateship" data-fx="sparkle">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#1a1418;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#3a2a2a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#3a2a2a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#1a1418; animation-delay:-3s;"></div>
+      <svg class="pirate-ship" id="ship-svg" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#pirate-ship-art" xlink:href="#pirate-ship-art"/>
+      </svg>
+      <div class="dock-planks"></div>
+      <div class="dock-barrel" style="left:8%;"></div>
+      <div class="dock-barrel" style="left:14%; bottom:4%;"></div>
+      <div class="dock-barrel" style="right:10%;"></div>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Petualangan yang Berayun</span>
+      <h2 class="scene-title serif">Kapal Bajak Laut</h2>
+      <p class="scene-sub">Berayun tinggi di antara langit malam, jantung berdebar, tapi tanganmu tetap kugenggam erat.</p>
+      <button class="ride-button" id="ship-push-btn">DORONG AYUNANNYA! 🌊</button>
+    </div>
+  </section>
+
+  <!-- TANGLED (large) -->
+  <section class="scene scene-large" id="tangled" data-fx="lantern">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#2a1c20;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#5a3a3a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#5a3a3a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#2a1c20; animation-delay:-3s;"></div>
+      <svg class="kingdom-tower" viewBox="0 0 160 340" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#kingdom-tower-art" xlink:href="#kingdom-tower-art"/>
+      </svg>
+      <svg class="kingdom-tower right" viewBox="0 0 160 340" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#kingdom-tower-art" xlink:href="#kingdom-tower-art"/>
+      </svg>
+      <div class="light-rays" style="--ray-color:rgba(255,214,150,0.5); top:30%;"></div>
+      <svg class="rapunzel-tower" viewBox="0 0 200 460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#rapunzel-tower-art" xlink:href="#rapunzel-tower-art"/>
+      </svg>
+      <div class="lantern-water"></div>
+      <div class="lily-pad" style="left:12%; width:34px; height:20px;"></div>
+      <div class="lily-pad" style="left:26%; width:22px; height:14px; bottom:1%;"></div>
+      <div class="lily-pad" style="right:16%; width:30px; height:18px;"></div>
+      <div class="lily-pad" style="right:30%; width:20px; height:12px; bottom:1.5%;"></div>
+      <svg class="tangled-friends" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#tangled-friends-art" xlink:href="#tangled-friends-art"/>
+      </svg>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Kerajaan Lentera</span>
+      <h2 class="scene-title serif">Ribuan Cahaya di Atas Langit</h2>
+      <p class="scene-sub">Lentera-lentera terbang perlahan, membawa harapan yang selama ini kau simpan diam-diam.</p>
+    </div>
+
+    <div class="scene-content tangled-sub">
+      <span class="eyebrow">Di Atas Perahu Kecil</span>
+      <h3 class="scene-title serif" style="font-size:clamp(1.8rem,4.4vw,2.8rem);">Terapung di Antara Pantulan Cahaya</h3>
+      <p class="scene-sub serif">"Your smile is brighter than every firework in the sky."</p>
+    </div>
+
+    <div class="scene-content tangled-sub">
+      <div class="bridge"></div>
+      <span class="eyebrow">Jembatan Kerajaan</span>
+      <h3 class="scene-title serif" style="font-size:clamp(1.8rem,4.4vw,2.8rem);">Berjalan Berdampingan di Bawah Cahaya</h3>
+      <p class="scene-sub">Jembatan kecil ini menghubungkan dua sisi kerajaan, sama seperti harapan kecil yang menghubungkan hari ini dengan suatu hari nanti.</p>
+    </div>
+
+    <div class="scene-content tangled-sub">
+      <span class="eyebrow">Pelepasan Lentera</span>
+      <h3 class="scene-title serif" style="font-size:clamp(1.8rem,4.4vw,2.8rem);">Satu Lentera, Satu Harapan</h3>
+      <p class="scene-sub">Lepaskan satu lentera untuk setiap harapan yang belum sempat terucap, biar langit yang menyimpannya untuk sementara.</p>
+    </div>
+  </section>
+
+  <!-- CIRCUS BIG TOP -->
+  <section class="scene" id="circus" data-fx="sparkle">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#20141c;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#4a2a3a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#4a2a3a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#20141c; animation-delay:-3s;"></div>
+      <svg class="circus" viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#circus-art" xlink:href="#circus-art"/>
+      </svg>
+      <div class="bunting-flags" style="top:8%;">
+        <span style="--bcolor:#ff4d6d;"></span><span style="--bcolor:#ffd89b;"></span><span style="--bcolor:#ff4d6d;"></span>
+        <span style="--bcolor:#ffd89b;"></span><span style="--bcolor:#ff4d6d;"></span>
+      </div>
+      <div class="spotlight-beam" style="left:12%; animation-delay:0.5s;"></div>
+      <div class="spotlight-beam" style="right:12%; left:auto; animation-delay:2s; animation-direction:alternate-reverse;"></div>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Pertunjukan di Bawah Tenda</span>
+      <h2 class="scene-title serif">Tenda Sirkus Malam</h2>
+      <p class="scene-sub">Tepuk tangan bergema dari dalam tenda bergaris, dan malam ini, seluruh dunia terasa seperti panggung penuh keajaiban.</p>
+    </div>
+  </section>
+
+  <!-- STAR CINEMA -->
+  <section class="scene" id="cinema" data-fx="sparkle">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#141428;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#3a3a5a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#3a3a5a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#141428; animation-delay:-3s;"></div>
+      <svg class="cinema" viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#cinema-art" xlink:href="#cinema-art"/>
+      </svg>
+      <div class="spotlight-beam" style="left:30%; animation-delay:0.8s;"></div>
+      <div class="spotlight-beam" style="right:30%; left:auto; animation-delay:2.2s; animation-direction:alternate-reverse;"></div>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Cerita di Bawah Bintang</span>
+      <h2 class="scene-title serif">Bioskop Bintang</h2>
+      <p class="scene-sub serif">"If today can't be a movie, let it at least be a memory worth replaying."</p>
+    </div>
+  </section>
+
+  <!-- STARLIGHT OBSERVATORY -->
+  <section class="scene scene-large" id="starlight" data-fx="sparkle">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#10122a;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#2a2a5a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#2a2a5a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#10122a; animation-delay:-3s;"></div>
+      <svg class="observatory" viewBox="0 0 200 340" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#observatory-art" xlink:href="#observatory-art"/>
+      </svg>
+      <div class="orbit-ring r1"><div class="orbit-dot"></div></div>
+      <div class="orbit-ring r2"><div class="orbit-dot" style="background:radial-gradient(circle,#fff,#ffd89b);"></div></div>
+      <div class="orbit-ring r3"><div class="orbit-dot" style="background:radial-gradient(circle,#fff,#b98cff);"></div></div>
+      <div class="shooting-star" style="top:20%; left:70%; animation-delay:0s;"></div>
+      <div class="shooting-star" style="top:35%; left:85%; animation-delay:2.4s;"></div>
+      <div class="shooting-star" style="top:12%; left:55%; animation-delay:4.2s;"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Tomorrowland</span>
+      <h2 class="scene-title serif">Observatorium Bintang</h2>
+      <p class="scene-sub">Dari sini, seluruh kerajaan terlihat kecil, tapi setiap lampunya masih terasa hangat, seperti harapan yang tidak pernah benar-benar padam.</p>
+    </div>
+
+    <div class="scene-content finale-sub">
+      <span class="eyebrow">Membuat Permohonan</span>
+      <h3 class="scene-title serif" style="font-size:clamp(1.8rem,4.4vw,2.8rem);">Satu Bintang Jatuh, Satu Permintaan</h3>
+      <p class="scene-sub serif">"I hope this little journey can become one of your happiest memories."</p>
+    </div>
+  </section>
+
+  <!-- COMET MOUNTAIN COASTER -->
+  <section class="scene" id="comettower" data-fx="sparkle">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#14102c;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#3a2a6a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#3a2a6a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#14102c; animation-delay:-3s;"></div>
+      <svg class="comet-tower" viewBox="0 0 260 420" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#comet-tower-art" xlink:href="#comet-tower-art"/>
+      </svg>
+      <div class="shore-rock" style="left:2%; bottom:0; width:90px; height:40px; opacity:0.5;"></div>
+      <div class="shore-rock" style="right:4%; bottom:0; width:70px; height:32px; opacity:0.4;"></div>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Gunung yang Menyimpan Kecepatan</span>
+      <h2 class="scene-title serif">Menara Komet</h2>
+      <p class="scene-sub">Jejak cahaya melesat mengelilingi puncaknya, secepat detak jantung setiap kali kau tertawa lepas di sampingku.</p>
+    </div>
+  </section>
+
+  <!-- DROP TOWER -->
+  <section class="scene" id="droptower" data-fx="sparkle">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#101430;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#2a3a6a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#2a3a6a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#101430; animation-delay:-3s;"></div>
+      <svg class="drop-tower" id="droptower-svg" viewBox="0 0 140 420" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#drop-tower-art" xlink:href="#drop-tower-art"/>
+      </svg>
+      <div class="string-lights" style="top:auto; bottom:10%;">
+        <i style="left:10%;"></i><i style="left:22%; animation-delay:0.3s;"></i><i style="left:34%; animation-delay:0.6s;"></i>
+        <i style="left:66%; animation-delay:0.9s;"></i><i style="left:78%; animation-delay:1.2s;"></i><i style="left:90%; animation-delay:0.4s;"></i>
+      </div>
+      <div class="queue-fence"></div>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Detik Menuju Jatuh Bebas</span>
+      <h2 class="scene-title serif">Menara Harapan</h2>
+      <p class="scene-sub serif">"Some things are only scary until you realize someone is holding your hand."</p>
+      <button class="ride-button" id="drop-lever-btn">TARIK TUASNYA! ⚡</button>
+    </div>
+  </section>
+
+  <!-- PARADE -->
+  <section class="scene scene-large" id="parade" data-fx="sparkle">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#201a3a;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#4a3a6a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#4a3a6a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#201a3a; animation-delay:-3s;"></div>
+      <div class="parade-track"></div>
+      <div class="float-orb" style="left:-10%; color:#ff9ac4; animation-duration:22s;"></div>
+      <div class="float-label" style="left:-10%; color:#ff9ac4; animation-duration:22s;">KERETA MUSIM DINGIN</div>
+      <div class="float-orb" style="left:-30%; color:#8fd8ff; animation-duration:26s; animation-delay:3s;"></div>
+      <div class="float-label" style="left:-30%; animation-duration:26s; animation-delay:3s;">KAPAL AWAN</div>
+      <div class="float-orb" style="left:-50%; color:#ffd89b; animation-duration:24s; animation-delay:6s;"></div>
+      <div class="float-label" style="left:-50%; animation-duration:24s; animation-delay:6s;">LENTERA BERJALAN</div>
+      <div class="float-orb" style="left:-70%; color:#b98cff; animation-duration:28s; animation-delay:9s;"></div>
+      <div class="float-label" style="left:-70%; animation-duration:28s; animation-delay:9s;">BINTANG YANG TERSESAT</div>
+      <div class="float-orb" style="left:-90%; color:#7dffcf; animation-duration:25s; animation-delay:12s;"></div>
+      <div class="float-label" style="left:-90%; animation-duration:25s; animation-delay:12s;">TAMAN TERAPUNG</div>
+      <div class="parade-banner">"Setiap dongeng yang pernah kau sukai, malam ini ikut berbaris untukmu."</div>
+      <div class="fog"></div>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Arak-arakan Malam</span>
+      <h2 class="scene-title serif">Disney Night Parade</h2>
+      <p class="scene-sub">Cahaya berjalan beriringan di sepanjang jalan, seolah seluruh dongeng ikut melintas malam ini.</p>
+    </div>
+
+    <div class="scene-content finale-sub">
+      <span class="eyebrow">Barisan Terakhir</span>
+      <h3 class="scene-title serif" style="font-size:clamp(1.8rem,4.4vw,2.8rem);">Menutup dengan Cahaya Paling Terang</h3>
+      <p class="scene-sub">Dan di ujung barisan, satu cahaya kecil berjalan paling lambat, seolah tidak ingin malam ini cepat berakhir.</p>
+    </div>
+  </section>
+
+  <!-- FIREWORKS -->
+  <section class="scene" id="fireworks" data-fx="firework">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#0e0e24;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#2a2a5a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#2a2a5a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#0e0e24; animation-delay:-3s;"></div>
+      <svg class="castle-silhouette" viewBox="0 0 420 460" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <use href="#grand-castle" xlink:href="#grand-castle"/>
+      </svg>
+      <div class="vignette"></div>
+    </div>
+    <div class="scene-content">
+      <span class="eyebrow">Puncak Malam</span>
+      <h2 class="scene-title serif">Langit Penuh Cahaya</h2>
+      <p class="scene-sub serif">"Thank you for existing."</p>
+    </div>
+
+    <div class="scene-content finale-sub">
+      <span class="eyebrow">Ledakan Kedua</span>
+      <h3 class="scene-title serif" style="font-size:clamp(1.8rem,4.4vw,2.8rem);">Warna-warna yang Tak Pernah Kau Lihat Bersama</h3>
+      <p class="scene-sub">Setiap warna yang meledak di langit malam ini, kupilih satu per satu, biar semuanya terasa seperti dirimu.</p>
+    </div>
+
+    <div class="scene-content finale-sub">
+      <span class="eyebrow">Ledakan Terakhir</span>
+      <h3 class="scene-title serif" style="font-size:clamp(1.8rem,4.4vw,2.8rem);">Dan Semuanya Menyatu</h3>
+      <p class="scene-sub serif">"I hope this little journey can become one of your happiest memories."</p>
+    </div>
+  </section>
+
+  <!-- ENDING -->
+  <section class="scene" id="ending" data-fx="snow-soft">
+    <div class="scene-bg">
+      <div class="star-field"></div>
+      <div class="distant-skyline skyline-far" style="--sky-color:#0c0e20;"></div>
+      <div class="distant-skyline skyline-near" style="--sky-color:#2a2a4a;"></div>
+      <div class="cloud" style="width:260px; height:70px; top:4%; left:-14%; animation-duration:75s;"></div>
+      <div class="cloud" style="width:150px; height:40px; top:10%; left:55%; animation-duration:95s; animation-delay:-15s;"></div>
+      <div class="cloud" style="width:190px; height:50px; top:18%; left:20%; animation-duration:110s; animation-delay:-40s;"></div>
+      <div class="cloud" style="width:130px; height:36px; top:24%; left:75%; animation-duration:82s; animation-delay:-60s;"></div>
+      <div class="glow-spot" style="left:15%; top:35%; background:#2a2a4a;"></div>
+      <div class="glow-spot" style="right:12%; top:45%; background:#0c0e20; animation-delay:-3s;"></div><div class="vignette"></div></div>
+    <div class="scene-content">
+      <span class="eyebrow">Penutup</span>
+      <div class="ending-lines" id="ending-lines">
+        <p class="ending-line serif" data-i="0">If you've stayed until the very last light&hellip; thank you.</p>
+        <p class="ending-line serif" data-i="1">Maybe today&hellip; this is only a website.</p>
+        <p class="ending-line serif" data-i="2">But every line of code&hellip; was written with love.</p>
+        <p class="ending-line serif" data-i="3">And one day&hellip; I hope we can see all of these lights together.</p>
+        <p class="ending-line serif" data-i="4">Not through a screen&hellip; but standing side by side.</p>
+        <p class="ending-line serif" data-i="5">Until that day&hellip; keep believing in magic.</p>
+      </div>
+      <div class="signature display">DENGAN CINTA</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== MUSIC PLAYER ===================== -->
+<audio id="bg-audio" src="audio/background.mp3" preload="auto" loop></audio>
+<div id="music-player">
+  <button id="mp-toggle" aria-label="Putar atau jeda musik">►</button>
+  <div class="player-body">
+    <span class="mp-times" id="mp-current">0:00</span>
+    <input type="range" id="mp-progress" min="0" max="100" value="0">
+    <span class="mp-times" id="mp-duration">0:00</span>
+    <button id="mp-loop" class="active" title="Ulang otomatis">∞</button>
+    <input type="range" id="mp-volume" min="0" max="100" value="70">
+  </div>
+  <button id="mp-collapse" title="Ciutkan pemutar">▾</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
